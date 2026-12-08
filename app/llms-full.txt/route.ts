@@ -1,15 +1,14 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { llmsBase } from "@/data/llms";
 import { groups, projects } from "@/data/projects";
 
 // Подробная справка для нейросетей. Собирается из того же каталога, что и страницы
-// сайта, поэтому не расходится с ними. Основа — public/llms.txt.
+// сайта, поэтому не расходится с ними. Основа — data/llms.ts (та же, что /llms.txt).
 export const dynamic = "force-static";
 
 const siteUrl = "https://yurazlab.ru";
 
-export async function GET() {
-  const base = await readFile(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+export function GET() {
+  const base = llmsBase;
   const lines: string[] = [base.replace(/^Подробная версия для нейросетей:.*\n\n?/m, "").trimEnd(), "", "## Подробно о кейсах", ""];
 
   for (const project of projects.filter((p) => p.caseSlug && p.details)) {
